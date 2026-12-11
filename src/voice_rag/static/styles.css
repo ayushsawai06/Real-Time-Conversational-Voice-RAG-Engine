@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  --ink: #eef2ff;
+  --muted: #9aa6c3;
+  --panel: rgba(16, 24, 48, 0.92);
+  --line: #293658;
+  --accent: #8b5cf6;
+  --cyan: #22d3ee;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(139, 92, 246, .24), transparent 28rem),
+    radial-gradient(circle at 85% 85%, rgba(34, 211, 238, .12), transparent 24rem),
+    #090d1b;
+}
+.shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 0; letter-spacing: -.04em; }
+.eyebrow { color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+.status { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 10px 14px; }
+.grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; min-height: 680px; }
+.panel { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 20px; backdrop-filter: blur(14px); }
+label { display: block; color: var(--muted); font-size: 13px; margin: 16px 0; }
+input, textarea { width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: #0b1124; color: var(--ink); padding: 12px; font: inherit; resize: vertical; }
+button { cursor: pointer; border: 0; font-weight: 750; }
+.primary, .send { background: linear-gradient(135deg, var(--accent), #6366f1); color: white; border-radius: 10px; padding: 12px 16px; }
+.muted { color: var(--muted); }
+.conversation { display: flex; flex-direction: column; }
+.messages { flex: 1; overflow-y: auto; max-height: 590px; }
+.message { max-width: 82%; margin: 10px 0; padding: 13px 15px; border-radius: 14px; line-height: 1.5; white-space: pre-wrap; }
+.user { margin-left: auto; background: #30256a; }
+.assistant { background: #111b35; border: 1px solid var(--line); }
+.source { display: block; margin-top: 8px; color: var(--cyan); font-size: 12px; }
+.composer { display: grid; grid-template-columns: 48px 1fr 76px; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.composer input { margin: 0; }
+.mic { border-radius: 50%; background: #17213e; color: var(--cyan); }
+.mic.recording { background: #b91c1c; color: white; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(185, 28, 28, .15); } }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .panel { min-height: 400px; } }
