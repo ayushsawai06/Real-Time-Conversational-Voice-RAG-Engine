@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice RAG Engine</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">GENERATIVE AI / VOICE AI</p>
+        <h1>Conversational Voice RAG</h1>
+      </div>
+      <button id="health" class="status" type="button">Checking services...</button>
+    </header>
+
+    <section class="grid">
+      <aside class="panel">
+        <h2>Knowledge base</h2>
+        <label>Document title<input id="title" value="Project knowledge"></label>
+        <label>Text<textarea id="document" rows="12" placeholder="Paste source text here..."></textarea></label>
+        <button id="ingest" class="primary" type="button">Index document</button>
+        <p id="ingest-status" class="muted"></p>
+      </aside>
+
+      <section class="panel conversation">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="composer">
+          <button id="record" class="mic" type="button" title="Record voice">Mic</button>
+          <input id="question" type="text" placeholder="Ask a grounded question...">
+          <button id="ask" class="send" type="button">Ask</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
